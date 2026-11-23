@@ -1,0 +1,51 @@
+seed: 42
+baseline_label: BL2-C9-current-formal
+data:
+  cclmoff_csv: data/cclmoff/09212024_CCLMoff_dataset.csv
+  group_column: sgRNA_type
+description: ConMismatch9 / C9 continuous-mismatch baseline retrained on current CCLMoff
+  formal split; uses protocol-compliant PAM-safe Run encoding
+encoder: c9_current_formal
+evaluation:
+  checkpoint_type: best
+  report_metrics:
+  - AUROC
+  - AUPRC
+  - SES
+label_semantics:
+  observed_positive: 1
+  unobserved_candidate: 0
+model:
+  ablation_mode: only_cnn
+  attn_heads: 4
+  attn_layers: 2
+  aux_init_scale: 0.0
+  aux_max_scale: 0.5
+  dropout: 0.2
+  hidden_dim: 96
+  name: ConMismatch9TorchModel
+  run_base_width: 2
+  run_state_width: 2
+model_id: bl2_c9_current_formal
+narrative_name: 'BL2 / Baseline-2: consecutive-mismatch baseline (C9/ConMismatch9 current-formal)'
+output_dir: results/internal_evolution/bl2_c9_current_formal
+split:
+  formal_split_json: formal_split_bl5_seed42.json
+  strategy: formal_group_json
+split_mode: sgrna_safe
+training:
+  batch_size: 8192
+  epochs: 30
+  focal_gamma: 2.0
+  focal_loss: true
+  gradient_clip: 1.0
+  lr: 0.001
+  monitor: auprc
+  monitor_mode: max
+  num_workers: 16
+  optimizer: AdamW
+  persistent_workers: true
+  prefetch_factor: 6
+  weight_decay: 1.0e-05
+use_rnafm: false
+version: BL2-C9-current-formal
