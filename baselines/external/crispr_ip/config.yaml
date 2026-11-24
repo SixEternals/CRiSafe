@@ -1,0 +1,45 @@
+# CRISPR-IP current-formal PyTorch reimplementation
+# Protocol: [use_rnafm=false, split_mode=sgrna_safe, pos_weight<=50]
+
+model_id: "crispr_ip_current_formal"
+display_name: "Positional-encoding attention model (CRISPR-IP-style local re-implementation)"
+source_type: "same_formal_split_local_reimplementation"
+use_rnafm: false
+split_mode: "sgrna_safe"
+formal_split_json: "formal_split_bl5_seed42.json"
+checkpoint_type_for_test: "best"
+label_semantics:
+  observed_positive: 1
+  unobserved_candidate: 0
+
+encoding:
+  seg_len: 24
+  coding_dim: 7
+  pad_left: true
+
+model:
+  conv_filters: 60
+  lstm_units: 30
+  mlp_hidden: [200, 100]
+  dropout: 0.9
+  num_classes: 2
+
+loss:
+  use_focal: true
+  focal_gamma: 2.0
+
+training:
+  epochs: 20
+  batch_size: 512
+  eval_batch_size: 1024
+  lr: 1e-3
+  weight_decay: 1e-4
+  num_workers: 8
+  device: "cuda"
+  use_data_parallel: false
+
+full_test:
+  samples: 954326
+  observed_positive: 3057
+  unobserved_candidate: 951269
+  positive_rate: 0.0032033079

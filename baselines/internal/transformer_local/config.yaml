@@ -1,0 +1,46 @@
+# Transformer/DNT-like local same-protocol baseline configuration.
+# Protocol: [use_rnafm=false, split_mode=sgrna_safe, pos_weight<=50].
+# train.py / export_predictions.py take the same values as CLI flags.
+
+model:
+  model_id: local_transformer_dnt_like
+  display_name: "Transformer/DNT-like local same-protocol baseline"
+  source_type: same_formal_split_local_reimplementation
+  use_rnafm: false
+  d_model: 128
+  nhead: 4
+  num_layers: 2
+  dropout: 0.2
+
+training:
+  epochs: 20
+  batch_size: 512
+  eval_batch_size: 1024
+  optimizer: AdamW
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  loss_type: focal
+  focal_gamma: 2.0
+  pos_weight: null
+  num_workers: 8
+  device: cuda
+  monitor: auprc               # best.pt by validation AUPRC
+
+data:
+  csv_path: data/cclmoff/09212024_CCLMoff_dataset.csv
+  formal_split_json: formal_split_bl5_seed42.json
+  group_column: sgRNA_type
+
+checkpoint_selection: val_auprc_best
+
+output_dir: results/internal_baselines/transformer_local
+
+label_semantics:
+  observed_positive: 1
+  unobserved_candidate: 0
+
+full_test:
+  samples: 954326
+  observed_positive: 3057
+  unobserved_candidate: 951269
+  positive_rate: 0.0032033079

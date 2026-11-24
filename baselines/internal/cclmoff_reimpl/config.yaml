@@ -1,0 +1,48 @@
+# CCLMoff reference model (RNA-FM backbone + MLP head) — same-protocol
+# re-evaluation configuration. Protocol: [use_rnafm=true, freeze_rnafm=explicit,
+# split_mode=sgrna_safe, pos_weight<=50]. train.py / export_predictions.py /
+# precompute_tokens.py take the same values as CLI flags; this file documents
+# the reported fine-tuned run.
+
+model:
+  name: ProtRNA                # CCLMoff reference model (my_model.py)
+  use_rnafm: true
+  freeze_rnafm: false          # fine-tuned end-to-end for the reported run
+  head:
+    hidden_dim: 64
+    dropout: 0.2
+  repr_layer: 12
+
+training:
+  epochs: 10
+  batch_size: 64
+  eval_batch_size: 128
+  optimizer: Adam              # separate LR groups: RNA-FM backbone vs head
+  head_lr: 1.0e-3
+  rnafm_lr: 5.0e-5
+  loss_type: focal
+  focal_gamma: 2.0
+  pos_weight: null
+  num_workers: 8
+  device: cuda
+  use_data_parallel: true      # 2 GPUs for the reported run
+  use_amp: false
+  monitor: auprc               # best.pt by validation AUPRC
+
+split_mode: sgrna_safe
+
+data:
+  cclmoff_csv: data/cclmoff/09212024_CCLMoff_dataset.csv
+  formal_split_json: formal_split_bl5_seed42.json
+  group_column: sgRNA_type
+  # Optional: directory of precomputed {train,val,test}_tokens.pt files
+  # (precompute_tokens.py); skips CSV loading and CPU tokenization.
+  precomputed_tokens_dir: data/cclmoff/precomputed_tokens
+
+checkpoint_selection: val_auprc_best
+
+full_test:
+  samples: 954326
+  observed_positive: 3057
+  unobserved_candidate: 951269
+  positive_rate: 0.0032033079

@@ -1,0 +1,75 @@
+seed: 42
+version: "BL5-v4-PAM-PMCNN"
+description: "Parameter-matched plain CNN replacing the learnable run view; fixed one-hot base-pair input, two k=3 convs, same RF and output dim"
+run_encoder_impl: "plain_cnn"
+
+model:
+  name: BL5RunOnlyDynamicFusion
+  use_rnafm: true
+  freeze_rnafm: false
+  use_run: true
+  use_learnable_run: true
+  use_region: false
+  fusion_type: simple_concat
+  rna_pooling: cls
+  use_pam_encoder: true
+  pam_dim: 16
+  repr_layer: 12
+  rnafm_dim: 640
+  d_model: 128
+  mlp_hidden: 256
+  mlp_hidden2: 64
+  mlp_activation: relu
+  dropout: 0.3
+  dropout2: 0.2
+
+rnafm:
+  checkpoint_path: data/rnafm/checkpoints/RNA-FM_pretrained.pth
+  freeze_rnafm: false
+  repr_layer: 12
+
+training:
+  epochs: 10
+  batch_size: 1024
+  lr_transformer: 5.0e-4
+  lr_run_encoder: 1.0e-3
+  lr_pam_encoder: 1.0e-3
+  lr_mlp: 1.0e-3
+  lr: 1.0e-3
+  warmup_epochs: 5
+  optimizer: AdamW
+  use_param_groups: true
+  focal_loss: true
+  focal_gamma: 2.0
+  gradient_clip: 1.0
+  num_workers: 12
+  persistent_workers: true
+  prefetch_factor: 4
+  find_unused_parameters: true
+  weight_decay: 1.0e-5
+  monitor: auprc
+  monitor_mode: max
+
+split_mode: sgrna_safe
+
+data:
+  cclmoff_csv: data/cclmoff/09212024_CCLMoff_dataset.csv
+  npz_path: data/cclmoff/cclmoff_9bit.npz
+  group_column: sgRNA_type
+
+evaluation:
+  checkpoint_type: best
+  report_metrics: [AUROC, AUPRC]
+
+hardware:
+  gpu_count: 1
+  use_amp: true
+  use_ddp: false
+
+logging:
+  append_experiment: false
+
+output_dir: runs/pm_cnn
+
+outputs:
+  export_test_predictions: true

@@ -1,0 +1,16 @@
+{
+  "version": "BL5-v4-PAM",
+  "status": "completed",
+  "split_mode": "sgrna_safe",
+  "freeze_rnafm": false,
+  "use_learnable_run": true,
+  "use_pam_encoder": true,
+  "fusion_type": "simple_concat",
+  "rna_pooling": "cls",
+  "epochs": 10,
+  "test_metrics": {
+    "auroc": 0.9841936829940499,
+    "auprc": 0.5312806178543836
+  },
+  "notes": "Fine-tuned RNA-FM + LearnableRunEncoder + raw RNA-FM/Run simple concat MLP; rna_pooling=cls; use_pam_encoder=True; focal_loss gamma=2.0; gate_l2_lambda=0; early_stopping_patience=None; best.pt test evaluation"
+}
