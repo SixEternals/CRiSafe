@@ -1,0 +1,13 @@
+rank,model,auroc,auprc,ses
+1,BL5-v4-PAM,0.9842,0.5313,87.1
+2,CRISPR-Net-current-formal-v2,0.9782,0.5098,83.1
+3,Transformer-local-baseline,0.9742,0.4551,73.9
+4,CRISPR-BERT-style current-formal,0.9722,0.4454,72.2
+5,BL1-R9-current-formal,0.9611,0.4339,69.5
+6,CRISPR-DIPOFF-current-formal-v1,0.9472,0.3436,54.3
+7,LSTM-local-baseline,0.9573,0.3122,49.8
+8,RNA-FM-only / BL0b,0.8578,0.2957,42.3
+9,CCLMoff-reimpl,0.801,0.252,33.6
+10,BL2-C9-current-formal,0.9298,0.1729,26.8
+11,AttenToCrispr-current-formal-v2,0.7648,0.1774,22.6
+12,DeepCRISPR-current-formal-v1,0.7322,0.1794,21.9

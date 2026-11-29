@@ -1,0 +1,39 @@
+checkpoint_selection: val_auprc_best
+data:
+  cclmoff_csv: data/cclmoff/09212024_CCLMoff_dataset.csv
+  group_column: sgRNA_type
+display_name: AttenToCrispr-current-formal
+encoding: attentocrispr_kmer_tokenization
+implementation_route: faithful_pytorch_reimplementation
+label_semantics:
+  observed_positive: 1
+  unobserved_candidate: 0
+model_id: attentocrispr_current_formal
+output_dir: results/external_baselines/attentocrispr_current_formal_v1/full
+source_commit: 937b397547a0bab9306893524134e1086e238dc0
+source_model: AttenToCrispr
+source_repo: others/external_baselines/AttenToCrispr/repo
+source_type: current_formal_reimplementation
+split:
+  formal_split_json: formal_split_bl5_seed42.json
+  strategy: formal_group_json
+split_mode: sgrna_safe
+training:
+  batch_size: 4096
+  d_model: 128
+  dropout: 0.1
+  early_stop_min_delta: 1.0e-05
+  early_stop_patience: 5
+  epochs: 30
+  gradient_clip: 1.0
+  lr: 0.001
+  monitor: auprc
+  monitor_mode: max
+  n_heads: 8
+  n_layers: 3
+  num_workers: 8
+  optimizer: AdamW
+  seed: 42
+  weight_decay: 1.0e-05
+use_official_pretrained_weights_for_main_result: false
+use_rnafm: false

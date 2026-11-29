@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-06-15T07:27:35+00:00",
+  "model_id": "crispr_ip_current_formal",
+  "source_type": "same_formal_split_public_architecture_reimplementation",
+  "checkpoint_path": "results/external_baselines/crispr_ip_current_formal_v1/full/checkpoints/best.pt",
+  "split": "test",
+  "split_mode": "sgrna_safe",
+  "debug_subset": false,
+  "n_predictions": 954326,
+  "metrics_valid": true,
+  "test_metrics": {
+    "n_samples": 954326,
+    "observed_positive": 3057,
+    "unobserved_candidate": 951269,
+    "positive_rate": 0.0032033079,
+    "auroc": 0.9616784315978563,
+    "auprc": 0.3899443180544061,
+    "ses": 62.50017336617615,
+    "accuracy": 0.9967966921156921,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "mcc": 0.0,
+    "split_mode": "sgrna_safe",
+    "threshold": 0.5,
+    "ses_anchor": 0.6
+  },
+  "elapsed_seconds": 19.4,
+  "samples_per_second": 49279.5,
+  "split_sizes": {
+    "train": 4697495,
+    "val": 741552,
+    "test": 954326
+  },
+  "split_label_counts": {
+    "train": {
+      "observed_positive": 31994,
+      "unobserved_candidate": 4665501
+    },
+    "val": {
+      "observed_positive": 4268,
+      "unobserved_candidate": 737284
+    },
+    "test": {
+      "observed_positive": 3057,
+      "unobserved_candidate": 951269
+    }
+  },
+  "warning": null,
+  "metrics_research_valid": true,
+  "status": "completed",
+  "source_boundary": "CRISPR-IP-style PyTorch re-implementation, not the official TensorFlow checkpoint; published scores are not mixed in.",
+  "checkpoint_type_for_test": "best",
+  "f1_caveat": "F1=0 and MCC=0 at threshold=0.5 because all pred < 0.5; AUROC/AUPRC/SES unaffected"
+}

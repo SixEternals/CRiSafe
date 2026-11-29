@@ -1,0 +1,63 @@
+# LSTM local same-protocol baseline configuration
+# Protocol: [use_rnafm=false, split_mode=sgrna_safe, pos_weight<=50]
+
+model:
+  model_id: "local_lstm_baseline"
+  display_name: "Classic sequence-memory model (LSTM local same-protocol baseline)"
+  source_type: "same_formal_split_local_reimplementation"
+  use_rnafm: false
+  split_mode: "sgrna_safe"
+
+# BiLSTM architecture
+lstm:
+  feature_dim: 10           # pair encoding feature channels
+  hidden_dim: 128
+  num_layers: 2
+  dropout: 0.2
+  bidirectional: true
+  pooling: "max"            # max | mean | last
+
+# MLP head
+mlp:
+  hidden_dims: [64, 32]
+  dropout: 0.2
+
+# Training
+training:
+  epochs: 20
+  batch_size: 256
+  eval_batch_size: 512
+  loss_type: "focal"       # focal | bce
+  focal_gamma: 2.0
+  pos_weight: null         # must be <= 50 if set
+  head_lr: 1e-3
+  weight_decay: 1e-4
+  gradient_clip: 1.0
+  num_workers: 8
+
+# Optimizer
+optimizer:
+  type: "AdamW"
+  lr: 1e-3
+  weight_decay: 1e-4
+  betas: [0.9, 0.999]
+
+# Scheduler
+scheduler:
+  type: "cosine"
+  warmup_epochs: 2
+  min_lr: 1e-6
+
+# Data
+data:
+  csv_path: "data/cclmoff/09212024_CCLMoff_dataset.csv"
+  formal_split_json: "formal_split_bl5_seed42.json"
+  group_column: "sgRNA_type"
+  max_len: 23              # protospacer (20) + PAM (3)
+
+# Full test expected
+full_test:
+  samples: 954326
+  observed_positive: 3057
+  unobserved_candidate: 951269
+  positive_rate: 0.0032033079

@@ -1,0 +1,42 @@
+model_id: crispr_net_current_formal
+display_name: CRISPR-Net-current-formal
+source_model: CRISPR-Net
+source_repo: others/external_baselines/CRISPR-Net/repo
+source_commit: 0843c485b1d476f899bedb93a7dd2df42547c1e1
+source_type: current_formal_retraining
+implementation_route: pytorch_faithful_reimplementation
+use_official_pretrained_weights_for_main_result: false
+use_rnafm: false
+split_mode: sgrna_safe
+
+data:
+  cclmoff_csv: data/cclmoff/09212024_CCLMoff_dataset.csv
+  group_column: sgRNA_type
+
+split:
+  strategy: formal_group_json
+  formal_split_json: formal_split_bl5_seed42.json
+
+training:
+  epochs: 30
+  batch_size: 512
+  lr: 1.0e-3
+  optimizer: AdamW
+  weight_decay: 1.0e-5
+  focal_loss: true
+  focal_gamma: 2.0
+  gradient_clip: 1.0
+  dropout: 0.35
+  num_workers: 4
+  prefetch_factor: 4
+  monitor: auprc
+  monitor_mode: max
+
+encoding: crispr_net_24x7
+checkpoint_selection: val_auprc_best
+
+label_semantics:
+  observed_positive: 1
+  unobserved_candidate: 0
+
+output_dir: results/external_baselines/crispr_net_current_formal/full

@@ -1,0 +1,32 @@
+{
+  "version": "BL5-v4-PAM",
+  "status": "completed",
+  "generated_at": "2026-05-28T00:16:55+00:00",
+  "device": "cuda:0",
+  "distributed": true,
+  "split_mode": "sgrna_safe",
+  "freeze_rnafm": false,
+  "use_learnable_run": true,
+  "use_pam_encoder": true,
+  "fusion_type": "simple_concat",
+  "rna_pooling": "cls",
+  "train_seconds": 10609.22775387764,
+  "gpu_mem": "40.41GB",
+  "epochs": 10,
+  "planned_epochs": 10,
+  "best_epoch": 9,
+  "best_metric_name": "auprc",
+  "best_metric_value": 0.638364238714229,
+  "test_metrics": {
+    "loss": 0.002766504321052434,
+    "nonfinite_prob_count": 0.0,
+    "nonfinite_prob_fraction": 0.0,
+    "auroc": 0.9841936829940499,
+    "auprc": 0.5312806178543836,
+    "accuracy": 0.997605640001425,
+    "precision": 0.7688022284122563,
+    "recall": 0.36113837095191365,
+    "f1": 0.4914311150678834
+  },
+  "notes": "Fine-tuned RNA-FM + LearnableRunEncoder + raw RNA-FM/Run simple concat MLP; rna_pooling=cls; use_pam_encoder=True; focal_loss gamma=2.0; gate_l2_lambda=0; early_stopping_patience=None; best.pt test evaluation"
+}
