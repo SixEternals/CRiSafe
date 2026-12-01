@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "CRISafe: reference implementation of a three-view CRISPR/Cas9 off-target model"
+message: "If you use this code, please cite the manuscript listed below."
+type: software
+authors:
+  - name: "The CRISafe authors"
+version: "1.0.1"
+date-released: "2026-12-01"
+url: "https://github.com/SixEternals/CRiSafe"
+license: MIT
+keywords:
+  - CRISPR-Cas9
+  - off-target prediction
+  - RNA-FM
+  - mismatch structure
+  - PAM
+abstract: >-
+  Three-view off-target scoring model combining a fine-tuned RNA-FM sequence
+  encoder, a learnable mismatch-structure encoder over protospacer positions
+  1-20, and a separate PAM encoder, with a parameter-matched plain-CNN control
+  and a fixed grouped train/validation/test split.
+preferred-citation:
+  type: article
+  title: "CRISafe: a learnable mismatch-structure view with three-view integration for CRISPR/Cas9 off-target prediction"
+  authors:
+    - name: "The CRISafe authors"
+  journal: "Briefings in Bioinformatics"
+  status: "submitted"
+  year: 2026
