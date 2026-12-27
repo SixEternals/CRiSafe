@@ -2,7 +2,7 @@
 
 Repository: <https://github.com/SixEternals/CRiSafe>
 
-Reference implementation for the manuscript *CRISafe: a learnable mismatch-structure view with three-view integration for CRISPR/Cas9 off-target prediction*.
+Reference implementation for the manuscript *CRISafe: integrating explicit guide–target pairing with an RNA foundation model for CRISPR/Cas9 off-target prediction*.
 
 CRISafe scores a candidate off-target site through three views:
 
@@ -16,7 +16,7 @@ The repository also ships a **parameter-matched plain-CNN control** that replace
 
 ## Reported results
 
-Formal split `splits/formal_split_bl5_seed42.json`: 954,326 test sites, 3,057 positives, 72 guides.
+Fixed split `splits/formal_split_bl5_seed42.json`: 954,326 test sites, 3,057 positives, 72 guides.
 
 | Model | AUROC | AUPRC |
 |---|---:|---:|
@@ -152,7 +152,7 @@ ones published with CCLMoff and remain subject to the terms of that release.
 
 ## Sequence lengths and view positions
 
-Candidates in CCLMoff are stored at two lengths: 23 nt (20 nt protospacer + 3 nt PAM) and 24 nt (21 nt protospacer + 3 nt PAM). The run view consumes protospacer positions 1–20 in both cases, and the sequence view encodes the full string. The PAM view consumes the fixed window at positions 21–23 of the candidate string (`off_seq[20:23]`): this is the default in `encoders/pam_encoder.py` and the convention the released checkpoints were trained and evaluated under, so evaluation with a released checkpoint reproduces the published caliber. A `coord="terminal"` option reads the true terminal trinucleotide and is kept for a future gap-robust retraining; it is not the released convention. The supplement to the manuscript documents which view consumes which positions (Supplementary Note S11).
+Candidates in CCLMoff are stored at two lengths: 23 nt (20 nt protospacer + 3 nt PAM) and 24 nt (21 nt protospacer + 3 nt PAM). The run view consumes protospacer positions 1–20 in both cases, and the sequence view encodes the full string. The PAM view consumes the fixed window at positions 21–23 of the candidate string (`off_seq[20:23]`): this is the default in `encoders/pam_encoder.py` and the convention the released checkpoints were trained and evaluated under, so evaluation with a released checkpoint reproduces the published caliber. A `coord="terminal"` option reads the true terminal trinucleotide and is kept for a future gap-robust retraining; it is not the released convention. The supplement to the manuscript documents which view consumes which positions (Supplementary Note S10).
 
 ## Licence
 

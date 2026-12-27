@@ -19,7 +19,7 @@ Both files carry the same eleven columns, the schema of the training-export eval
 | `sgRNA_type` | guide identifier (the `N`-bearing guide string); the grouping unit of the split |
 | `on_seq` | guide sequence as stored in CCLMoff |
 | `off_seq` | candidate site as stored in CCLMoff (23 or 24 nt) |
-| `PAM_original`, `PAM_shuffled`, `PAM` | trinucleotide columns carried by the training export; `PAM_original`/`PAM` record the released fixed window `off_seq[20:23]` (positions 21–23, Supplementary Note S11) |
+| `PAM_original`, `PAM_shuffled`, `PAM` | trinucleotide columns carried by the training export; `PAM_original`/`PAM` record the released fixed window `off_seq[20:23]` (positions 21–23, Supplementary Note S10) |
 | `label` | 1 = observed off-target, 0 = never observed in the assay |
 | `probability` | model score |
 | `Direction`, `split` | metadata from the export (`split` is `test` for every row) |

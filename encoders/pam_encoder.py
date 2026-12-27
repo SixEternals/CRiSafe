@@ -41,7 +41,7 @@ def encode_pam_onehot(
     in training and evaluation, so evaluation with a released checkpoint
     reproduces the published predictions; the PAM_original column of the
     per-site prediction tables records the same window (DATA.md,
-    Supplementary Note S11).
+    Supplementary Note S10).
 
     coord="terminal" reads the raw terminal trinucleotide off_seq[-3:] on
     every record; it is a gap-robust option kept for a future retraining and

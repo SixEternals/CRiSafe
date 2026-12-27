@@ -21,7 +21,7 @@ abstract: >-
   and a fixed grouped train/validation/test split.
 preferred-citation:
   type: article
-  title: "CRISafe: a learnable mismatch-structure view with three-view integration for CRISPR/Cas9 off-target prediction"
+  title: "CRISafe: integrating explicit guide–target pairing with an RNA foundation model for CRISPR/Cas9 off-target prediction"
   authors:
     - name: "The CRISafe authors"
   journal: "Briefings in Bioinformatics"

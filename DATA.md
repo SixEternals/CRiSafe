@@ -11,13 +11,13 @@
 
 ### Sequence lengths actually present
 
-| `off_seq` length | Rows (formal test split) | Interpretation |
+| `off_seq` length | Rows (fixed test split) | Interpretation |
 |---|---:|---|
 | 22 nt | 5 | 19 nt payload + 3 nt PAM; upstream alignment anomaly |
 | 23 nt | 735,927 | 20 nt protospacer + 3 nt PAM |
 | 24 nt | 218,394 | 21 nt protospacer + 3 nt PAM |
 
-Nothing is truncated during conversion. The PAM view consumes the fixed window `off_seq[20:23]` (positions 21–23 of the candidate string; the `PAM_original` column of the published predictions records it). The `pam_encoder` module defaults to this fixed-window convention (the released caliber); a `coord='terminal'` option extracts the true terminal trinucleotide for a future gap-robust retrain and is not the released caliber. The run view takes protospacer positions 1–20 in both cases; the sequence view still encodes the full string. The supplement to the manuscript notes which view consumes which positions (Supplementary Note S11).
+Nothing is truncated during conversion. The PAM view consumes the fixed window `off_seq[20:23]` (positions 21–23 of the candidate string; the `PAM_original` column of the published predictions records it). The `pam_encoder` module defaults to this fixed-window convention (the released caliber); a `coord='terminal'` option extracts the true terminal trinucleotide for a future gap-robust retrain and is not the released caliber. The run view takes protospacer positions 1–20 in both cases; the sequence view still encodes the full string. The supplement to the manuscript notes which view consumes which positions (Supplementary Note S10).
 
 ## Encoded array
 
