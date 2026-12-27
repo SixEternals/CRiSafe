@@ -12,7 +12,7 @@ occur in CCLMoff: 23 nt (20 nt protospacer + 3 nt PAM) and 24 nt (21 nt
 protospacer + 3 nt PAM), plus a handful of 22 nt records. Nothing is truncated
 here; the run view slices positions 1-20 itself, and the PAM view consumes the
 fixed window off_seq[20:23] (positions 21-23) that the released checkpoints
-consumed (Supplementary Note S11).
+consumed (Supplementary Note S10).
 
 Group labels are *not* stored in the NPZ: the training script reads them from
 the CSV (`data.group_column`, default `sgRNA_type`) when it builds the split.

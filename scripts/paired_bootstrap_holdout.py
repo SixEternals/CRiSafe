@@ -142,7 +142,7 @@ def main() -> int:
 
     print("✅ Row alignment check passed")
 
-    # PAM_original sanity checks (the released PAM window, Supplementary Note S11)
+    # PAM_original sanity checks (the released PAM window, Supplementary Note S10)
     if not (df_pam["PAM_original"] == df_pam["off_seq"].str.slice(20, 23)).all():
         print("ERROR: PAM_original does not match the off_seq PAM window in PAM predictions")
         return 1

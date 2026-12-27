@@ -11,7 +11,7 @@ Rule:
   test_seenPAM = formal_test AND  PAM_original != holdout_pam
 
 PAM coordinate of the holdout key: the fixed window off_seq[20:23] (positions 21-23)
-  that the PAM encoder consumes (Supplementary Note S11); it matches PAM_original in
+  that the PAM encoder consumes (Supplementary Note S10); it matches PAM_original in
   the released per-site predictions. --coord terminal extracts the true terminal
   trinucleotide off_seq[-3:] for a gap-robust rebuild; it is not the released key.
 """
@@ -40,7 +40,7 @@ def parse_args():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--coord", type=str, default="window", choices=["window", "terminal"],
                         help="PAM key coordinate: 'window' (default) = off_seq[20:23], the fixed "
-                             "window the PAM encoder consumes (Supplementary Note S11); "
+                             "window the PAM encoder consumes (Supplementary Note S10); "
                              "'terminal' = off_seq[-3:], the true terminal trinucleotide")
     parser.add_argument("--skip-size-validation", action="store_true",
                         help="Skip minimum sample count validation (for small exploratory holdouts like GAG)")
@@ -51,7 +51,7 @@ def extract_pam(off_seq: pd.Series, coord: str = "window") -> pd.Series:
     """Extract the PAM trinucleotide used as the holdout key.
 
     coord="window" (default): the fixed window off_seq[20:23] (positions 21-23)
-    that the PAM encoder consumes (Supplementary Note S11).
+    that the PAM encoder consumes (Supplementary Note S10).
     coord="terminal": the true terminal trinucleotide off_seq[-3:] on every
     record; a gap-robust alternative for rebuilds, not the released key."""
     if coord == "window":
@@ -269,7 +269,7 @@ def build_split(args):
     # 7b. Manifest JSON
     manifest = {
         "holdout_pam": holdout_pam,
-        "pam_coordinate": "off_seq[20:23] (fixed window, positions 21-23; Supplementary Note S11)"
+        "pam_coordinate": "off_seq[20:23] (fixed window, positions 21-23; Supplementary Note S10)"
         if args.coord == "window" else "off_seq[-3:] (terminal trinucleotide)",
         "base_split": str(args.formal_split_json),
         "split_mode": "sgrna_safe",
