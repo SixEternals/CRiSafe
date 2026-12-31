@@ -4,8 +4,10 @@ message: Please cite the software authors and version. The accompanying manuscri
   works.
 type: software
 authors:
-- name: Li Zhen
-- name: Yongyin Liu
+- given-names: Li
+  family-names: Zhen
+- given-names: Yongyin
+  family-names: Liu
 url: https://github.com/SixEternals/CRiSafe
 license: MIT
 keywords:
@@ -21,12 +23,18 @@ references:
 - type: unpublished
   title: CRISafe shows how pooling across guides can reverse rankings of CRISPR–Cas9 off-target predictors
   authors:
-  - name: Li Zhen
-  - name: Yongyin Liu
-  - name: Yiyu Liu
-  - name: Yufei Wang
-  - name: Hongwei Shao
-  - name: Wenfeng Zhang
+  - given-names: Li
+    family-names: Zhen
+  - given-names: Yongyin
+    family-names: Liu
+  - given-names: Yiyu
+    family-names: Liu
+  - given-names: Yufei
+    family-names: Wang
+  - given-names: Hongwei
+    family-names: Shao
+  - given-names: Wenfeng
+    family-names: Zhang
 - type: data
   title: 'CCLMoff: A CRISPR/Cas9 System Off-target Prediction Tool Using Language Model'
   authors:

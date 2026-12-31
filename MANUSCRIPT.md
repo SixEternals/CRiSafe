@@ -22,7 +22,7 @@ Table 6 reports means over three runs per model. The reference run is one of tho
 
 ## Ranking scope and supplementary evidence
 
-Figure 3 describes the current 15-configuration evaluation. Figure 4 examines ranking scope. Figure 5 compares reference AP and macro recall at 500. Older script names have been retained for traceability. See the [figure map](figures/README.md).
+Figure 3 describes the current 15-configuration evaluation. Figure 4 examines ranking scope. Figure 5 compares reference AP and macro recall at 500. Older script names have been retained for traceability. See the [panel and table locations](figures/README.md#checking-figures-4-and-5) for the exact S14 cells and Table 3 columns. These are checks of summary values in the author-held files. The software alone cannot reproduce either figure in full.
 
 ## Where the supplementary tables are held
 

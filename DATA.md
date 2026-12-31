@@ -13,13 +13,18 @@ The authors grouped the released records, selected a test subset, retained sourc
 - Place at: `data/cclmoff/09212024_CCLMoff_dataset.csv`
 - The upstream resource's own terms govern redistribution; this repository does not ship the file.
 
-### Sequence lengths actually present
+### Labels and sequence lengths
 
-| `off_seq` length | Rows (fixed test split) | Interpretation |
-|---|---:|---|
-| 22 nt | 5 | 19 nt payload + 3 nt PAM; upstream alignment anomaly |
-| 23 nt | 735,927 | 20 nt protospacer + 3 nt PAM |
-| 24 nt | 218,394 | 21 nt protospacer + 3 nt PAM |
+Label 1 denotes an observed positive in the source dataset. Label 0 denotes an unobserved candidate. It does not establish a confirmed negative or the absence of off-target activity.
+
+The counts below refer to the stored candidate sequence in each reference export. Both files cover the same test records.
+
+| `off_seq` length | Records per file |
+|---|---:|
+| 22 nt | 5 |
+| 23 nt | 735,927 |
+| 24 nt | 218,394 |
+| **Total** | **954,326** |
 
 In the two distributed prediction tables the PAM_original and PAM fields record the same fixed window. For 210,583 records in each table the exported fixed window differs from the terminal triplet. These fields document export metadata. They do not establish which input was used during training. The manuscript describes a fixed window for CRISafe and a terminal triplet for the historical Plain-CNN control (Table 5).
 

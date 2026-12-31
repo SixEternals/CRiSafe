@@ -20,11 +20,20 @@ These entries identify the sources examined. A local reimplementation can follow
 | [CRISPR-DIPOFF · b2d0f0e672](https://github.com/tzpranto/CRISPR-DIPOFF/tree/b2d0f0e672ce3ac63d2932dad26e74c4a68d7634) | Local implementation in baselines/external/crispr_dipoff. Common framework setup statements elsewhere are insufficient to establish copying. |
 | [CRISPR-IP · d2b91c8d3a](https://github.com/BioinfoVirgo/CRISPR-IP/tree/d2b91c8d3a757171311f5b2af4bb89b5f6c8e1df) | Local implementation in baselines/external/crispr_ip. The link identifies the source reviewed, not a version pinned by the local configuration. |
 | [CRISPR-DNT · 7c8465c468](https://github.com/gzrgzx/CrisprDNT/tree/7c8465c468d935fd757bbd225c622a6f7d347852) | Design reference for the local Transformer comparison. No distinctive copied block identified. |
-| [DeepCRISPR · ac94e010de](https://github.com/bm2-lab/DeepCRISPR/tree/ac94e010de0f411f3931ccbebf16013b44d00e70) | Local implementation in baselines/external/deepcrispr. The [source repository](https://github.com/bm2-lab/DeepCRISPR) uses Apache-2.0. The archived configuration records a different full identifier beginning ac94e01. The link here identifies the copy inspected, not a verified historical pin. |
+| [DeepCRISPR · ac94e010de](https://github.com/bm2-lab/DeepCRISPR/tree/ac94e010de0f411f3931ccbebf16013b44d00e70) | Local implementation in baselines/external/deepcrispr. The [source repository](https://github.com/bm2-lab/DeepCRISPR) uses Apache-2.0. The historical identifier differs from the inspected revision. See the provenance note below. |
 
 No explicit distribution licence was identified in the inspected CRISPR-BERT, CRISPR-DIPOFF, CRISPR-IP or CrisprDNT trees. The project does not grant rights to their upstream source. These links attribute design references.
 
 The LSTM comparison is a local baseline. Its provenance record identifies no corresponding official code distribution. The RNA-FM-only comparison uses an external encoder dependency.
+
+### DeepCRISPR revision provenance
+
+| Evidence | Full Git commit identifier | Interpretation |
+|---|---|---|
+| [Historical configuration](baselines/external/deepcrispr/config.yaml) | `ac94e012128e7a4a65b34b7da8b30e23e369cb08` | Preserved verbatim. This identifier did not resolve in the retained upstream clone or on GitHub at review. |
+| [Upstream revision inspected](https://github.com/bm2-lab/DeepCRISPR/commit/ac94e010de0f411f3931ccbebf16013b44d00e70) | `ac94e010de0f411f3931ccbebf16013b44d00e70` | Matches the retained clone record and the upstream master branch at review. |
+
+The two identifiers share only the seven-character prefix `ac94e01`. The second identifies the source inspected for attribution. The available evidence does not establish the exact revision consulted during the historical implementation. The benchmark used a local reimplementation.
 
 ## Dependencies and model resources
 
