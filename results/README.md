@@ -1,12 +1,12 @@
-# Metric tables
+# Historical summary files
 
-Same-protocol results that the figures read. All rows are evaluated on the fixed test cohort (954,326 candidates, 3,057 observed positives); the identifier column holds the run labels the figure scripts map to display names.
+These records cover the same test partition as the current manuscript. They do not constitute the complete 15-row Table 3 or the repeated-run Table 6.
 
-| File | Contents |
+| Location | Coverage |
 |---|---|
-| `external_baselines/comparison/same_formal_split_with_deepcrispr_v1.csv` | the 12-model cut that Fig. 4 reads directly (the remaining two rows come from the per-run export summaries next to it) |
-| `external_baselines/*/export_summary.json` | per-run export summaries for CRISPR-IP and the frozen Nucleotide Transformer |
-| `crisafe/summary.json` | the deployed CRISafe run: configuration flags and test metrics |
-| `topk/TOPK_MACRO_MICRO_COMPARISON.csv` | top-k recall, macro and micro, for the two leaderboard leaders |
+| external_baselines/comparison/same_formal_split_with_deepcrispr_v1.csv | Twelve rows used in the earlier comparison |
+| external_baselines under the CRISPR-IP and frozen Nucleotide Transformer directories | Two additional export summaries |
+| crisafe/summary.json | Full CRISafe reference summary |
+| topk/TOPK_MACRO_MICRO_COMPARISON.csv | CRISafe and CRISPR-Net reference recall |
 
-These are evaluation outputs, not training caches: no checkpoints, embeddings or datasets are included.
+The 12 rows and two additional summaries account for the earlier 14 configurations. The current benchmark also includes Plain-CNN. Its reference export is in [predictions](../predictions/README.md). See the [manuscript map](../MANUSCRIPT.md) for the unpublished S11–S15 workbooks.

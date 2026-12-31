@@ -1,14 +1,12 @@
-# Result-dependent figure scripts
+# Historical result plots
 
-These scripts reproduce the panels that depend on run outputs rather than on values written into the script. Fig. 8 is the exception: `make_fig8_pam_holdout.py` records its six values inline, so it runs on a fresh clone.
+Script numbers refer to an earlier draft. Current Figure 4 examines ranking scope. Current Figure 5 compares 15 configurations on pooled AP and macro recall at 500. Neither figure can be reconstructed in full from the older plotting inputs here.
 
-| Script | Figure | Inputs |
-|---|---|---|
-| `make_fig4_leaderboard.py` | Fig. 4, unified 14-model leaderboard | `results/external_baselines/comparison/same_formal_split_with_deepcrispr_v1.csv`, plus the CRISPR-IP and Nucleotide-Transformer export summaries and the deployed run's `results/crisafe/summary.json` — all shipped under `results/` |
-| `make_fig5_pr_curves.py` | Fig. 5, precision–recall curves | per-site prediction tables for the four plotted runs (full / no-PAM / RNA-FM-only / PAM-shuffled). Only the deployed run ships one (`predictions/`); the other three require retraining |
-| `make_fig7_topk.py` | Fig. 7, top-k recall, macro vs micro | `results/topk/TOPK_MACRO_MICRO_COMPARISON.csv` (shipped) |
-| `make_fig8_pam_holdout.py` | Fig. 8, AUPRC on held-out PAM motifs | none (values inline; cross-PAM holdout table) |
+| Retained script | Historical contents |
+|---|---|
+| make_fig4_leaderboard.py | Earlier leaderboard based on 12 CSV rows and two model summaries, before the inclusion of Plain-CNN |
+| make_fig5_pr_curves.py | Precision–recall curves. Several underlying prediction tables are absent |
+| make_fig7_topk.py | Reference recall curves for CRISafe and CRISPR-Net |
+| make_fig8_pam_holdout.py | Holdout values embedded in the script |
 
-## Input paths
-
-Each script collects its inputs in one block of path constants at the top of the file. The shipped inputs live under `results/`; the per-run prediction tables a script references but that this repository does not ship live under their run directories — retargeting a script means editing a handful of lines and nothing in the plotting code. The model identifiers the scripts look up (the `model` column of the comparison and top-k tables) are kept consistent with the shipped tables; Fig. 4 maps them to display names through `LABELS`, and Fig. 7 labels bars from display names as well, so the panel content never depends on those identifiers.
+See the [figure map](../README.md) and [summary inventory](../../results/README.md).

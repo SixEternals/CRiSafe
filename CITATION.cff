@@ -1,29 +1,40 @@
 cff-version: 1.2.0
-title: "CRISafe: reference implementation of a three-view CRISPR/Cas9 off-target model"
-message: "If you use this code, please cite the manuscript listed below."
+title: CRISafe software for CRISPR–Cas9 off-target prediction and benchmark evaluation
+message: Please cite the software authors and version. The accompanying manuscript and upstream dataset are separate
+  works.
 type: software
 authors:
-  - name: "The CRISafe authors"
-version: "1.0.1"
-date-released: "2026-12-01"
-url: "https://github.com/SixEternals/CRiSafe"
+- name: Li Zhen
+- name: Yongyin Liu
+url: https://github.com/SixEternals/CRiSafe
 license: MIT
 keywords:
-  - CRISPR-Cas9
-  - off-target prediction
-  - RNA-FM
-  - mismatch structure
-  - PAM
-abstract: >-
-  Three-view off-target scoring model combining a fine-tuned RNA-FM sequence
-  encoder, a learnable mismatch-structure encoder over protospacer positions
-  1-20, and a separate PAM encoder, with a parameter-matched plain-CNN control
-  and a fixed grouped train/validation/test split.
-preferred-citation:
-  type: article
-  title: "CRISafe: integrating explicit guide–target pairing with an RNA foundation model for CRISPR/Cas9 off-target prediction"
+- CRISPR-Cas9
+- off-target prediction
+- RNA-FM
+- mismatch structure
+- PAM
+abstract: Software accompanying a comparison of CRISafe and other configurations on a shared test partition. It includes
+  two reference prediction files and historical benchmark records. The manuscript examines how ranking scope affects
+  comparisons.
+references:
+- type: unpublished
+  title: CRISafe shows how pooling across guides can reverse rankings of CRISPR–Cas9 off-target predictors
   authors:
-    - name: "The CRISafe authors"
-  journal: "Briefings in Bioinformatics"
-  status: "submitted"
-  year: 2026
+  - name: Li Zhen
+  - name: Yongyin Liu
+  - name: Yiyu Liu
+  - name: Yufei Wang
+  - name: Hongwei Shao
+  - name: Wenfeng Zhang
+- type: data
+  title: 'CCLMoff: A CRISPR/Cas9 System Off-target Prediction Tool Using Language Model'
+  authors:
+  - family-names: Du
+    given-names: weian
+  version: '2'
+  year: 2024
+  doi: 10.6084/m9.figshare.27080566.v2
+  license: CC-BY-4.0
+version: 1.1.0
+repository-code: https://github.com/SixEternals/CRiSafe

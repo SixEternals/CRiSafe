@@ -1,8 +1,14 @@
 # CRISafe
 
-Repository: <https://github.com/SixEternals/CRiSafe>
+**CRISafe shows how pooling across guides can reverse rankings of CRISPR–Cas9 off-target predictors**
 
-Reference implementation for the manuscript *CRISafe: integrating explicit guide–target pairing with an RNA foundation model for CRISPR/Cas9 off-target prediction*.
+CRISafe combines RNA-FM, explicit guide–target pairing and PAM context. The manuscript asks whether predictor rankings change when the same candidates are ranked together or separately within each guide. The two single-branch configurations reverse order under these two scopes.
+
+The study compares **15 configurations** on one test partition. Plain-CNN leads in pooled average precision for the reference runs. Across three runs per model, full CRISafe leads the three repeatedly trained models in mean pooled AP and macro recall at all three reported budgets. These comparisons use different sets of runs.
+
+**Software coverage.** This repository includes two reference prediction files and earlier benchmark material. The manuscript's Figure 4 covers ranking scope and Figure 5 compares 15 configurations. See the [table and figure map](MANUSCRIPT.md) for Tables 3, 5 and 6 and the separate, unpublished workbooks S11–S15.
+
+## Model overview
 
 CRISafe scores a candidate off-target site through three views:
 
@@ -12,20 +18,20 @@ CRISafe scores a candidate off-target site through three views:
 
 The three embeddings are concatenated and passed to a small MLP trained with focal loss.
 
-The repository also ships a **parameter-matched plain-CNN control** that replaces view 2 with a fixed one-hot base-pair input and a wider first convolution (103,069 vs 103,168 branch parameters, same receptive field, same split, same seed). The control's point estimate is higher on AUPRC and essentially tied on AUROC, and the paired guide-cluster interval includes zero; the manuscript reports it as evidence that a learnable base-pair encoding is not what drives the result. This repository lets you reproduce both models and check that claim yourself.
+The distributed scores cover the parameter-matched Plain-CNN control and full CRISafe. See manuscript Table 5 for the comparison and DATA.md for the distinction between exported fields and model inputs.
 
-## Reported results
+## Reference results for the two distributed prediction files
 
 Fixed split `splits/formal_split_bl5_seed42.json`: 954,326 test sites, 3,057 positives, 72 guides.
 
 | Model | AUROC | AUPRC |
 |---|---:|---:|
-| CRISafe (deployed) | 0.9842 | 0.5313 |
+| CRISafe (reference) | 0.9842 | 0.5313 |
 | Parameter-matched CNN | 0.9837 | 0.5413 |
 
-Top-k recall of the deployed model, macro over the 72 test guides: **0.412 / 0.781 / 0.954** at k = 10 / 100 / 500.
+Historical top-k recall of full CRISafe, macro over the 72 test guides: **0.412 / 0.781 / 0.954** at k = 10 / 100 / 500.
 
-## Verify the reported numbers without a GPU
+## Checks for the two archived runs
 
 The two per-site prediction tables in `predictions/` are the ones behind the table above. No checkpoint, no data download, no training:
 
@@ -52,7 +58,7 @@ Expected output (tolerance 5e-4):
   macro@500  0.924079
 ```
 
-This is the fastest way to check that the split, the labels and the evaluation code are the ones described in the paper.
+This check uses the two archived prediction files. Its historical budgets are 10, 100 and 500. It does not verify the nine-run means, the 200-candidate budget or the ranking-scope analysis.
 
 ## Install
 
@@ -112,30 +118,30 @@ python evaluation/topk_recalculation.py --predictions runs/crisafe/test_predicti
 
 Outputs macro and micro recall per k, over guides (default column `sgRNA_type`).
 
-## Baseline re-implementations and metric tables
+## Baseline implementations and metric tables
 
-Every comparator in Table 3 of the manuscript was re-implemented or adopted in PyTorch and retrained here on the same fixed split, under the same evaluation script and checkpoint rule as CRISafe; no official task checkpoint is used. The code lives in `baselines/` (see `baselines/README.md`), and the metric tables those runs produced — including the 14-model comparison that Fig. 4 reads — live in `results/`.
+The [baseline directory](baselines/README.md) includes local implementations of external architectures and internal comparisons. The [historical metric tables](results/README.md) predate the inclusion of Plain-CNN in the unified comparison. The common evaluation cohort does not imply identical training conditions.
 
 ## Repository layout
 
 
 ```
-models/       deployed model (three-view concatenation)
+models/       reference model (three-view concatenation)
 encoders/     run view and PAM view, plus the hand-crafted encoders of the prior baselines
 utils/        sequence handling, metrics, RNA-FM loader, guardrails
 scripts/      data conversion, split rebuild, training, inference, holdout construction, verification
 control/      parameter-matched plain CNN
-configs/      deployed and control configurations
+configs/      reference and control configurations
 splits/       fixed grouped split (seed 42)
 evaluation/   top-k and paired bootstrap utilities
-figures/      plotting code for the main figures
+figures/      historical figure scripts
 predictions/  per-site test scores for the two models in the results table
-baselines/    re-implementations of the compared models and our same-protocol references
+baselines/    local implementations and adaptations of comparator methods
 datasets/     CCLMoff dataset loading shared by every training entry point
 results/      metric tables the figures read (leaderboard inputs, top-k, run summary)
 ```
 
-Figures 1–8 are drawn by `figures/`. Figures S1 and S2 come from analysis scripts kept outside this repository; the caption text for both is in the manuscript's supplement.
+The [plotting scripts](figures/README.md) use historical figure numbers. For current figures and supplementary workbooks refer to the manuscript and its supplementary data.
 
 ## What this repository does not ship
 
@@ -144,22 +150,12 @@ Figures 1–8 are drawn by `figures/`. Figures S1 and S2 come from analysis scri
 - Embedding or token caches.
 - The manuscript source.
 
-The per-site prediction tables in `predictions/` are the exception: they carry the
-`on_seq` and `off_seq` strings of the 954,326 test-split candidates, for each of the
-two models in the results table. So the test-set sequences do ship, while the 70%
-training and 15% validation portions of the dataset do not. Those sequences are the
-ones published with CCLMoff and remain subject to the terms of that release.
+The two test tables contain sequence fields, labels and identifiers. The split file lists guide strings for all partitions. See [data provenance](DATA.md) and [third-party notices](THIRD_PARTY.md).
 
-## Sequence lengths and view positions
+## Data and licence
 
-Candidates in CCLMoff are stored at two lengths: 23 nt (20 nt protospacer + 3 nt PAM) and 24 nt (21 nt protospacer + 3 nt PAM). The run view consumes protospacer positions 1–20 in both cases, and the sequence view encodes the full string. The PAM view consumes the fixed window at positions 21–23 of the candidate string (`off_seq[20:23]`): this is the default in `encoders/pam_encoder.py` and the convention the released checkpoints were trained and evaluated under, so evaluation with a released checkpoint reproduces the published caliber. A `coord="terminal"` option reads the true terminal trinucleotide and is kept for a future gap-robust retraining; it is not the released convention. The supplement to the manuscript documents which view consumes which positions (Supplementary Note S10).
-
-## Licence
-
-MIT; see `LICENSE`.
-
-The licence covers the code in this repository. The CCLMoff dataset and the RNA-FM weights are third-party resources and remain under their own terms; they are not redistributed here (see `DATA.md`). The only thing MIT asks of you is to keep the copyright and permission notices when you redistribute this code. We would also like a citation if you build on it; the reference is in `CITATION.cff`.
+[DATA.md](DATA.md) describes the data and exported fields. The [MIT licence](LICENSE) covers original code. Third-party data and model resources have separate terms. See [third-party notices](THIRD_PARTY.md).
 
 ## Citation
 
-See `CITATION.cff`. The manuscript citation will be updated upon publication.
+[CITATION.cff](CITATION.cff) lists the software contributors and the six authors of the unpublished manuscript separately. Cite the upstream data separately.

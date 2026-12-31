@@ -2,6 +2,10 @@
 
 ## CCLMoff
 
+weian Du (2024). *CCLMoff: A CRISPR/Cas9 System Off-target Prediction Tool Using Language Model*. Figshare, [version 2](https://doi.org/10.6084/m9.figshare.27080566.v2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [All versions](https://doi.org/10.6084/m9.figshare.27080566).
+
+The authors grouped the released records, selected a test subset, retained source sequences and observed labels, renamed fields and added annotations and prediction scores. The split file also lists group identifiers for training and validation. These are derived extracts. The original dataset creator did not produce the CRISafe scores. Source material retains its attribution and licence. The software MIT licence covers original project code. See [third-party notices](THIRD_PARTY.md) for code licences.
+
 - File: `09212024_CCLMoff_dataset.csv`
 - SHA-256: `786757ab75e4d5e23e4693771419530d650ed3866b9bc7e2846c4feb81f1a528`
 - Rows: 6,393,373 candidates, 282 guide groups
@@ -17,7 +21,7 @@
 | 23 nt | 735,927 | 20 nt protospacer + 3 nt PAM |
 | 24 nt | 218,394 | 21 nt protospacer + 3 nt PAM |
 
-Nothing is truncated during conversion. The PAM view consumes the fixed window `off_seq[20:23]` (positions 21–23 of the candidate string; the `PAM_original` column of the published predictions records it). The `pam_encoder` module defaults to this fixed-window convention (the released caliber); a `coord='terminal'` option extracts the true terminal trinucleotide for a future gap-robust retrain and is not the released caliber. The run view takes protospacer positions 1–20 in both cases; the sequence view still encodes the full string. The supplement to the manuscript notes which view consumes which positions (Supplementary Note S10).
+In the two distributed prediction tables the PAM_original and PAM fields record the same fixed window. For 210,583 records in each table the exported fixed window differs from the terminal triplet. These fields document export metadata. They do not establish which input was used during training. The manuscript describes a fixed window for CRISafe and a terminal triplet for the historical Plain-CNN control (Table 5).
 
 ## Encoded array
 
@@ -40,12 +44,12 @@ After `scripts/convert_cclmoff_to_npz.py`:
 - Test: 954,326 sites, 3,057 positives, 72 guides. No guide appears in two splits.
 - Rebuild and verify with `python scripts/make_split.py --check`.
 
-## Published predictions
+## Distributed reference predictions
 
 - `predictions/crisafe_test_predictions.csv.gz` — 954,326 rows, SHA-256 `52d8b596…28038`
 - `predictions/pm_cnn_test_predictions.csv.gz` — 954,326 rows, SHA-256 `845e2101…3eb6a`
 
-Both cover the full test split; neither contains personal data. Column reference in `predictions/README.md`.
+Both tables cover the full test split and include sequence fields and guide identifiers. Column reference in `predictions/README.md`.
 
 ## What this repository never ships
 
@@ -53,7 +57,4 @@ Both cover the full test split; neither contains personal data. Column reference
 - Model checkpoints.
 - Embedding caches or token caches.
 
-The two tables listed under “Published predictions” above are the one place where
-sequences appear: they carry the `on_seq` and `off_seq` strings of the 954,326 test
-candidates, which are the sequences published with CCLMoff and stay under that
-release's terms.
+The two test prediction tables include the candidate sequences. The split JSON also contains guide strings for the training, validation and test partitions. Dataset attribution and licence details appear in [third-party notices](THIRD_PARTY.md).
